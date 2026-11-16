@@ -14,8 +14,6 @@
                     <i class="bi bi-list"></i>
                 </a>
             </li>
-
-            <li class="nav-item d-none d-md-block">
         </ul>
         <!--end::Start Navbar Links-->
 
@@ -121,7 +119,7 @@
             <li class="nav-item dropdown user-menu">
                 <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
                     <img
-                        src="./assets/assets\img/user2-160x160.jpg"
+                        src="{{ asset('assets/assets/img/user2-160x160.jpg') }}"
                         class="user-image rounded-circle shadow"
                         alt="Alexander Pierce" />
                     <span class="d-none d-xl-inline">Alexander Pierce</span>
@@ -130,7 +128,7 @@
                     <!--begin::User Image-->
                     <li class="user-header text-bg-primary">
                         <img
-                            src="./assets/assets\img/user2-160x160.jpg"
+                            src="{{ asset('assets/assets/img/user2-160x160.jpg') }}"
                             class="rounded-circle shadow"
                             alt="Alexander Pierce" />
                         <p>
@@ -171,25 +169,21 @@
     <!--end::Container-->
 </nav>
 <!--end::Header-->
+
 <!--begin::Sidebar-->
-<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+<aside class="app-sidebar bg-body-secondary shadow d-flex flex-column" data-bs-theme="dark">
     <!--begin::Sidebar Brand-->
     <div class="sidebar-brand">
-        <!--begin::Brand Link-->
-        <a href="./index.html" class="brand-link">
-            <!--begin::Brand Image-->
+        <a href="{{ url('/') }}" class="brand-link">
             <img
-                src="./assets/assets\img/AdminLTELogo.png"
+                src="{{ asset('assets/assets/img/AdminLTELogo.png') }}"
                 alt="AdminLTE Logo"
                 class="brand-image opacity-75 shadow" />
-            <!--end::Brand Image-->
-            <!--begin::Brand Text-->
             <span class="brand-text fw-light">ZieMarket</span>
-            <!--end::Brand Text-->
         </a>
-        <!--end::Brand Link-->
     </div>
     <!--end::Sidebar Brand-->
+
     <!--begin::Sidebar Search-->
     <div class="sidebar-search" role="search">
         <label for="sidebar-search-input" class="visually-hidden">Filter menu</label>
@@ -206,24 +200,26 @@
         </p>
     </div>
     <!--end::Sidebar Search-->
+
     <!--begin::Sidebar Wrapper-->
-    <div class="sidebar-wrapper">
+    <div class="sidebar-wrapper flex-grow-1" style="height:auto; min-height:0; overflow-y:auto;">
         <nav class="mt-2" aria-label="Main navigation">
-            <!--begin::Sidebar Menu-->
             <ul
                 class="nav sidebar-menu flex-column"
                 data-lte-toggle="treeview"
                 data-accordion="false"
                 id="navigation">
+
+                <!-- Dashboard -->
                 <li class="nav-item">
-                    <a href="#" class="nav-link">
+                    <a href="{{ url('/') }}" class="nav-link">
                         <i class="nav-icon bi bi-speedometer"></i>
-                        <p>
-                            Dashboard
-                        </p>
+                        <p>Dashboard</p>
                     </a>
                 </li>
-                <li class="nav-item">
+
+                <!-- Master Data -->
+                <li class="nav-item menu-open">
                     <a href="#" class="nav-link">
                         <i class="nav-icon bi bi-box-seam-fill"></i>
                         <p>
@@ -233,32 +229,34 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="./widgets/small-box.html" class="nav-link">
+                            <a href="{{ url('/members') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
-                                <p>Member</p>
+                                <p>Members</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="./widgets/info-box.html" class="nav-link">
+                            <a href="{{ url('/categories') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Categories</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="./widgets/cards.html" class="nav-link">
+                            <a href="{{ url('/products') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Products</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="./widgets/social.html" class="nav-link">
+                            <a href="{{ url('/users') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Users</p>
                             </a>
                         </li>
                     </ul>
                 </li>
-                <li class="nav-item">
+
+                <!-- Transactions -->
+                <li class="nav-item menu-open">
                     <a href="#" class="nav-link">
                         <i class="nav-icon bi bi-shop"></i>
                         <p>
@@ -268,42 +266,44 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="./layout/unfixed-sidebar.html" class="nav-link">
+                            <a href="{{ url('/order') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Order</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="./layout/fixed-sidebar.html" class="nav-link">
+                            <a href="{{ url('/history') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>History</p>
                             </a>
                         </li>
                     </ul>
                 </li>
-                <li class="nav-item">
+
+                <!-- Reports -->
+                <li class="nav-item menu-open">
                     <a href="#" class="nav-link">
-                        <i class="nav-icon bi bi-clipboard-data"></i>
+                        <i class="nav-icon bi bi-clipboard-data-fill"></i>
                         <p>
-                            Report
+                            Reports
                             <i class="nav-arrow bi bi-chevron-right"></i>
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="./UI/general.html" class="nav-link">
+                            <a href="{{ url('/reports/transactions') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Transactions</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="./UI/icons.html" class="nav-link">
+                            <a href="{{ url('/reports/products') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Products</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="./UI/timeline.html" class="nav-link">
+                            <a href="{{ url('/reports/members') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Members</p>
                             </a>
@@ -311,19 +311,19 @@
                     </ul>
                 </li>
             </ul>
-            <!--end::Sidebar Menu-->
-
-            <!-- Docs CTA (bottom of sidebar) -->
-            <div class="p-3 mt-3 border-top border-secondary border-opacity-25">
-                <a
-                    href="./docs/introduction.html"
-                    class="btn btn-sm btn-danger w-100 d-flex align-items-center justify-content-center gap-2">
-                    <i class="bi bi-power" aria-hidden="true"></i>
-                    Logout
-                </a>
-            </div>
         </nav>
     </div>
     <!--end::Sidebar Wrapper-->
+
+    <!--begin::Sidebar Logout-->
+    <div class="p-3 border-top border-secondary border-opacity-25">
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit" class="btn btn-danger w-100">
+                <i class="bi bi-power me-1"></i> Logout
+            </button>
+        </form>
+    </div>
+    <!--end::Sidebar Logout-->
 </aside>
 <!--end::Sidebar-->
