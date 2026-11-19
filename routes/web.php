@@ -1,17 +1,11 @@
 <?php
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('products.index');
-});
+// Route::get('products', function () {
+//     return view('products.index');
+// });
 
-Route::post('/logout', function (Request $request) {
-    Auth::logout();
-    $request->session()->invalidate();
-    $request->session()->regenerateToken();
-
-    return redirect('/');
-})->name('logout');
+Route::resource('products', ProductController::class);
+Route::get('api/products', [ProductController::class, 'apiData'])->name('products.api');

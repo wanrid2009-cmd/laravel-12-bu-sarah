@@ -241,7 +241,7 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ url('/products') }}" class="nav-link">
+                            <a href="{{ url('products') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Products</p>
                             </a>
@@ -297,7 +297,7 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ url('/reports/products') }}" class="nav-link">
+                            <a href="{{ url('products') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Products</p>
                             </a>
@@ -315,15 +315,17 @@
     </div>
     <!--end::Sidebar Wrapper-->
 
+    {{--
     <!--begin::Sidebar Logout-->
     <div class="p-3 border-top border-secondary border-opacity-25">
         <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button type="submit" class="btn btn-danger w-100">
-                <i class="bi bi-power me-1"></i> Logout
-            </button>
-        </form>
+    @csrf
+    <button type="submit" class="btn btn-danger w-100">
+        <i class="bi bi-power me-1"></i> Logout
+    </button>
+    </form>
     </div>
     <!--end::Sidebar Logout-->
+    --}}
 </aside>
 <!--end::Sidebar-->
